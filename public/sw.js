@@ -2,7 +2,7 @@
    - App files (HTML/JS/CSS): saved on first visit, served from cache, refreshed in the background.
    - Supabase data is NOT cached here: the app keeps its own copy in IndexedDB and syncs it. */
 const CACHE = 'df-shell';
-const STATIC = ['/', '/index.html', '/manifest.webmanifest', '/theme-init.js', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/icons/badge-96.png', '/icons/logo.png'];
+const STATIC = ['/', '/index.html', '/manifest.webmanifest', '/theme-init.js', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/icons/badge-96.png'];
 const assetsIn = html => [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map(m => m[1]);
 
 async function precacheFrom(html, cache) {
