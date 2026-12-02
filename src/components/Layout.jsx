@@ -3,7 +3,7 @@ import { Ic, Sprite, A, THEMES, useTheme, toggleDark, toggleLiquid, setTheme, go
 import { useOverlay, leaveTo } from '../lib/nav.js';
 import { ConfirmHost, ask } from '../controls.jsx';
 import { perm, requestPerm, notify, isStandalone, supported } from '../lib/notify.js';
-import { useS, toast, signOut, syncNow } from '../lib/store.js';
+import { useSlice, toast, signOut, syncNow } from '../lib/store.js';
 import { initial } from '../lib/util.js';
 import { Lightbox, MemberView, PlanHistory, ExpiredPopup } from './Overlays.jsx';
 import { ActionBar } from './ActionBar.jsx';
@@ -16,8 +16,9 @@ export async function logout() {
   await signOut();
 }
 
+const selL = s => ({ settings: s.settings, profile: s.profile, online: s.online, pending: s.pending, syncing: s.syncing, authLost: s.authLost, flash: s.flash });
 export default function Layout({ active, title, own, children }) {
-  const s = useS(), th = useTheme(); const [more, setMore] = useState(false), [thm, setThm] = useState(false);
+  const s = useSlice(selL), th = useTheme(); const [more, setMore] = useState(false), [thm, setThm] = useState(false);
   const gym = s.settings.gym_name || 'DOON FITNESS', me = s.profile?.full_name || s.profile?.username || '', role = s.profile?.role || '';
   const t = title || (active === 'dashboard' ? gym : NAV.find(n => n[0] === active)?.[1]);
   useEffect(() => {   /* installed app + notifications not decided yet -> ask once in a while */
