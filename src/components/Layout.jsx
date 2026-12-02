@@ -8,6 +8,7 @@ import { initial } from '../lib/util.js';
 import { Lightbox, MemberView, PlanHistory, ExpiredPopup } from './Overlays.jsx';
 import { ActionBar } from './ActionBar.jsx';
 import { useSwipeNav } from '../lib/swipe.js';
+import { SuccessHost } from './Success.jsx';
 
 const NAV = [['dashboard', 'Dashboard', 'dash', '/'], ['members', 'Members', 'users', '/members'], ['add', 'Add Member', 'userplus', '/add-member'], ['due', 'Due & Expired', 'clock', '/due'], ['shifts', 'Shifts', 'sun', '/shifts'], ['plans', 'Plans', 'tag', '/plans'], ['payments', 'Payment History', 'receipt', '/payments'], ['password', 'Password', 'lock', '/password'], ['settings', 'Settings', 'gear', '/settings']];
 export async function logout() {
@@ -53,7 +54,7 @@ export default function Layout({ active, title, own, children }) {
         <div className="acts"><A className="btn only-d" to="/add-member"><Ic n="plus" />Add member</A></div></header>
       <main>{s.flash && <div className={`ts ${s.flash.type === 'err' ? 'err' : ''}`} id="ts" key={s.flash.id} role="status">{s.flash.msg}</div>}{children}</main></div>
     {showBack && !own && <ActionBar fallback={backTo} />}
-    <MemberView /><PlanHistory /><Lightbox /><ExpiredPopup /><ConfirmHost />
+    <MemberView /><PlanHistory /><Lightbox /><ExpiredPopup /><ConfirmHost /><SuccessHost />
     <nav className="bn" aria-label="Main">
       <A to="/" className={active === 'dashboard' ? 'on' : ''} aria-label="Home"><Ic n="home" /><span className="l">Home</span></A>
       <A to="/members" className={active === 'members' ? 'on' : ''} aria-label="Members"><Ic n="users" /><span className="l">Members</span></A>
