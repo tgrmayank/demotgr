@@ -2,7 +2,7 @@
    - App files (HTML/JS/CSS): saved on first visit, served from cache, refreshed in the background.
    - Supabase data is NOT cached here: the app keeps its own copy in IndexedDB and syncs it. */
 const CACHE = 'df-shell';
-const STATIC = ['/', '/index.html', '/manifest.webmanifest', '/theme-init.js', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
+const STATIC = ['/', '/index.html', '/manifest.webmanifest', '/theme-init.js', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/icons/badge-96.png', '/icons/logo.png'];
 const assetsIn = html => [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map(m => m[1]);
 
 async function precacheFrom(html, cache) {
@@ -66,7 +66,7 @@ self.addEventListener('notificationclick', e => {
 /* ready for real background push (needs a server, see README) */
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (_) {}
-  e.waitUntil(self.registration.showNotification(d.title || 'DOON FITNESS', { body: d.body || '', icon: '/icons/icon-192.png', badge: '/icons/icon-192.png', data: { url: d.url || '/' } }));
+  e.waitUntil(self.registration.showNotification(d.title || 'DOON FITNESS', { body: d.body || '', icon: '/icons/icon-192.png', badge: '/icons/badge-96.png', data: { url: d.url || '/' } }));
 });
 
 
@@ -183,7 +183,7 @@ async function bgSync() {
       await qDel(op.qid); sent++;
     }
     if (sent > 0 && !(await qAll()).length && self.Notification && Notification.permission === 'granted' && (await kvGet('notifyOn')) !== false) {
-      try { await self.registration.showNotification('Back online', { body: `${sent} change${sent > 1 ? 's' : ''} synced.`, icon: '/icons/icon-192.png', badge: '/icons/icon-192.png', tag: 'df-online', data: { url: '/' } }); } catch (_) {}
+      try { await self.registration.showNotification('Back online', { body: `${sent} change${sent > 1 ? 's' : ''} synced.`, icon: '/icons/icon-192.png', badge: '/icons/badge-96.png', tag: 'df-online', data: { url: '/' } }); } catch (_) {}
     }
     if (netFail) throw new Error('retry later');
     return sent;
