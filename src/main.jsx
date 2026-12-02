@@ -5,6 +5,7 @@ import './extra.css';
 import './ui2.css';
 import './ui3.css';
 import './perf.css';
+import './success.css';
 import App from './App.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { boot } from './lib/store.js';
