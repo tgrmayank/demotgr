@@ -3,6 +3,7 @@
    - announce()     : compares old and new data and tells what changed (new member, renewal, payment, plan, shift, settings...)
    - checkExpiry()  : once a day tells who expires today / tomorrow / soon / already expired */
 import { inr, fmtD, statusFor, daysLeft, today } from './util.js';
+import { kvSet } from './idb.js';
 
 const ICON = '/icons/icon-192.png';
 export const supported = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;
@@ -10,7 +11,7 @@ export const perm = () => (supported() ? Notification.permission : 'unsupported'
 export const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
 export const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 export const prefOn = () => localStorage.getItem('df-notify') !== 'off';
-export const setPrefOn = on => localStorage.setItem('df-notify', on ? 'on' : 'off');
+export const setPrefOn = on => { localStorage.setItem('df-notify', on ? 'on' : 'off'); kvSet('notifyOn', !!on); };   /* copy for the background sync worker */
 export const enabled = () => perm() === 'granted' && prefOn();
 export async function requestPerm() {
   if (!supported()) return 'unsupported';
