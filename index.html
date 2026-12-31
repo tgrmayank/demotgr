@@ -1,0 +1,43 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>₹1 test payment</title>
+<style>
+:root{color-scheme:light dark}body{font:16px system-ui,sans-serif;max-width:360px;margin:auto;padding:24px}
+input,button,a.b{box-sizing:border-box;width:100%;padding:13px;margin:6px 0;font:inherit;border-radius:8px;border:1px solid #888}
+button,a.b{display:block;background:#f5b700;color:#111;border:0;text-align:center;text-decoration:none;font-weight:600}
+#qr{background:#fff;padding:16px;width:220px;margin:16px auto}#done{text-align:center;color:#159947}#done b{font-size:80px}
+</style>
+<form id="f"><h1>Pay ₹1 test</h1>
+<input id="upi" placeholder="UPI ID (name@fam)" required>
+<input id="mail" type="email" placeholder="FamPay wala Gmail" required>
+<input id="password" type="password" placeholder="16-digit app password" required>
+<button>Generate ₹1 QR</button></form>
+<div id="pay" hidden><h1>Scan karke ₹1 pay karo</h1><div id="qr"></div><a class="b" id="open">UPI app mein kholo</a></div>
+<div id="done" hidden><b>✓</b><h1>Payment successful</h1><p>₹1 received</p></div>
+<p id="msg" role="status"></p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+async function post(url,data){
+  const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+  const j=await r.json(); if(!r.ok) throw Error(j.error); return j;
+}
+async function check(id,end){
+  try{
+    if((await post("/check",{id})).paid){$("pay").hidden=true;$("done").hidden=false;$("msg").textContent="";return}
+    $("msg").textContent="Payment mail ka wait…";
+  }catch(e){$("msg").textContent=e.message}
+  if(Date.now()<end) setTimeout(()=>check(id,end),5000);
+  else $("msg").textContent="Time out. Paisa kata ho to dobara pay mat karo, terminal log dekho.";
+}
+$("f").onsubmit=async e=>{
+  e.preventDefault(); $("msg").textContent="Gmail login ho raha hai…";
+  try{
+    await post("/setup",{upi:$("upi").value,mail:$("mail").value,password:$("password").value});
+    const o=await post("/order",{});
+    $("f").hidden=true;$("pay").hidden=false;$("password").value="";
+    $("open").href=o.link;
+    new QRCode($("qr"),{text:o.link,width:220,height:220});
+    check(o.id,Date.now()+600000);
+  }catch(err){$("msg").textContent=err.message}
+};
+</script>
